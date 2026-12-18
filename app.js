@@ -17,14 +17,14 @@ const CATS = {
   oth:  { ded: 1,   iva: 1 }
 };
 
-// ---------- Header engravings (public domain, Wikimedia Commons) ----------
+// ---------- Header engravings (public domain, The Met Open Access) ----------
 const MET = ' · The Met';
 const PLATES = {
-  home: { src: 'img/ercole-ghisi.jpg', cap: 'Giorgio Ghisi, Ercole Farnese, c. 1575' + MET, pos: '50% 30%' },
+  home: { src: 'img/colosseo.jpg', cap: 'G.B. Piranesi, Colosseo, 1776' + MET, pos: '50% 40%' },
   movs: { src: 'img/apollo.jpg', cap: 'Marcantonio Raimondi, Apollo del Belvedere, 1520 ca.' + MET, pos: '60% 30%' },
-  quo: { src: 'img/laocoonte.jpg', cap: 'Marco Dente, Laocoonte, XVI sec.' + MET, pos: '40% 25%' },
-  sim: { src: 'img/ercole-disegno.jpg', cap: 'Peter van Lint, Ercole Farnese, 1639' + MET, pos: '55% 20%' },
-  set: { src: 'img/apollo-nicchia.jpg', cap: 'Marcantonio Raimondi, Apollo del Belvedere, 1552' + MET, pos: '45% 30%' }
+  quo: { src: 'img/piazza-popolo.jpg', cap: 'G.B. Piranesi, Piazza del Popolo, 1750 ca.' + MET, pos: '35% 35%' },
+  sim: { src: 'img/laocoonte.jpg', cap: 'Marco Dente, Laocoonte, XVI sec.' + MET, pos: '40% 25%' },
+  set: { src: 'img/pantheon.jpg', cap: 'G.B. Piranesi, Pantheon, 1761 ca.' + MET, pos: '40% 30%' }
 };
 
 // ---------- Texts ----------

@@ -10,9 +10,9 @@ App web instalable (PWA) para un autónomo de remodelaciones en Italia: registra
 Abrir la dirección de GitHub Pages en el navegador del celular y elegir "Agregar a pantalla de inicio".
 
 ## Imágenes
-Los grabados de esculturas italianas son de dominio público (Open Access, CC0) del Metropolitan Museum of Art:
-- Giorgio Ghisi, *The Farnese Hercules*, c. 1575 — metmuseum.org/art/collection/search/367761
+Los grabados de arquitectura y esculturas italianas son de dominio público (Open Access, CC0) del Metropolitan Museum of Art:
+- Giovanni Battista Piranesi, *Veduta dell'Anfiteatro Flavio detto il Colosseo*, 1776 — metmuseum.org/art/collection/search/360270
 - Marcantonio Raimondi, *The Apollo Belvedere*, c. 1510–27 — metmuseum.org/art/collection/search/342605
+- Giovanni Battista Piranesi, *Veduta della Piazza del Popolo*, c. 1750 — metmuseum.org/art/collection/search/362729
 - Marco Dente, *Laocoon*, s. XVI — metmuseum.org/art/collection/search/343605
-- Peter van Lint, *The Farnese Hercules*, 1639 — metmuseum.org/art/collection/search/373911
-- Marcantonio Raimondi, *Apollo Belvedere*, 1552 — metmuseum.org/art/collection/search/402704
+- Giovanni Battista Piranesi, *Veduta del Pantheon d'Agrippa* — metmuseum.org/art/collection/search/348799

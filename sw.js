@@ -1,7 +1,7 @@
-const CACHE = 'conti-cantiere-v5';
+const CACHE = 'conti-cantiere-v6';
 const FILES = ['./', './index.html', './style.css', './app.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
-  './img/ercole-ghisi.jpg', './img/apollo.jpg', './img/laocoonte.jpg', './img/ercole-disegno.jpg', './img/apollo-nicchia.jpg'];
+  './img/colosseo.jpg', './img/apollo.jpg', './img/piazza-popolo.jpg', './img/laocoonte.jpg', './img/pantheon.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
