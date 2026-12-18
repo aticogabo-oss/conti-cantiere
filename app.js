@@ -18,7 +18,14 @@ const CATS = {
 };
 
 // ---------- Header engravings (public domain, Wikimedia Commons) ----------
-const PLATES = {};
+const MET = ' · The Met';
+const PLATES = {
+  home: { src: 'img/ercole-ghisi.jpg', cap: 'Giorgio Ghisi, Ercole Farnese, c. 1575' + MET, pos: '50% 30%' },
+  movs: { src: 'img/apollo.jpg', cap: 'Marcantonio Raimondi, Apollo del Belvedere, 1520 ca.' + MET, pos: '60% 30%' },
+  quo: { src: 'img/laocoonte.jpg', cap: 'Marco Dente, Laocoonte, XVI sec.' + MET, pos: '40% 25%' },
+  sim: { src: 'img/ercole-disegno.jpg', cap: 'Peter van Lint, Ercole Farnese, 1639' + MET, pos: '55% 20%' },
+  set: { src: 'img/apollo-nicchia.jpg', cap: 'Marcantonio Raimondi, Apollo del Belvedere, 1552' + MET, pos: '45% 30%' }
+};
 
 // ---------- Texts ----------
 const T = {
@@ -205,7 +212,7 @@ function render() {
   $('#fab').style.display = (cur === 'home' || cur === 'movs' || (cur === 'quo' && !qEdit)) ? '' : 'none';
   ({ home: renderHome, movs: renderMovs, quo: renderQuotes, sim: renderSim, set: renderSet })[cur]();
   const p = PLATES[cur];
-  if (p) view.insertAdjacentHTML('afterbegin', `<figure class="plate"><img src="${p.src}" alt="${esc(p.cap)}"><figcaption>${esc(p.cap)}</figcaption></figure>`);
+  if (p && !qEdit) view.insertAdjacentHTML('afterbegin', `<figure class="plate"><img src="${p.src}" alt="${esc(p.cap)}" style="object-position:${p.pos}"><figcaption>${esc(p.cap)}</figcaption></figure>`);
 }
 
 function verdictCard(c) {
