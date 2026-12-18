@@ -16,3 +16,6 @@ Los grabados de arquitectura y esculturas italianas son de dominio público (Ope
 - Giovanni Battista Piranesi, *Veduta della Piazza del Popolo*, c. 1750 — metmuseum.org/art/collection/search/362729
 - Marco Dente, *Laocoon*, s. XVI — metmuseum.org/art/collection/search/343605
 - Giovanni Battista Piranesi, *Veduta del Pantheon d'Agrippa* — metmuseum.org/art/collection/search/348799
+
+## Licencia
+Código abierto bajo licencia [MIT](LICENSE) © 2026 aticogabo-oss. Puedes usarlo, copiarlo y modificarlo libremente, manteniendo el aviso de autor. Los cálculos fiscales son orientativos y no reemplazan la asesoría de un commercialista.
