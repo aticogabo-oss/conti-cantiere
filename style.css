@@ -1,0 +1,125 @@
+/* VOICE work tool for a builder; plain, sturdy, no decoration for its own sake
+   IDEA the Italian "cartello di cantiere" (site sign) and a paper account book
+   PICTURE the verdict as a site sign: black frame, hazard-tape strip, huge word; limit as a folding ruler
+   COLOUR white paper, black ink, site yellow #ffcc00, red for money out, green for money in
+   TYPE Barlow Condensed 700-800 for words and figures + Barlow for text
+   LAYOUT one column of ruled sections, square corners, hairline and 3px rules; black header and tab bar */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#121212);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5f5f5f,#a3a3a3);
+  --rule:light-dark(#111111,#f2f2f2);--hair:light-dark(#d9d9d9,#333333);--field:light-dark(#f6f6f4,#1c1c1c);
+  --y:#ffcc00;--in:light-dark(#17703a,#58c97f);--out:light-dark(#c4161c,#ff6b62)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;border-radius:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,.big,.amt,dd,th,.tabs button,.btn,.seg button,.month,.bar .row strong{font-family:"Barlow Condensed",Barlow,sans-serif}
+
+/* header */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#111;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px;border-bottom:4px solid var(--y)}
+.top h1{margin:0;font-size:26px;font-weight:800;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
+.top select{flex:none;width:auto;background:#111;border:2px solid #fff;color:#fff;padding:6px 8px;font-size:16px;font-weight:600;min-height:40px}
+main{max-width:720px;margin:0 auto;padding:16px 16px calc(120px + env(safe-area-inset-bottom,0px))}
+
+h2{font-size:22px;font-weight:800;text-transform:uppercase;letter-spacing:.01em;margin:26px 0 0;padding-bottom:4px;border-bottom:3px solid var(--rule)}
+.small{font-size:14px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin:8px 0 14px}
+.banner{border-left:6px solid var(--y);background:var(--field);padding:10px 12px;font-size:14px;margin-bottom:16px}
+
+/* verdict = site sign */
+.sign{border:3px solid var(--rule);background:var(--bg)}
+.tape{height:14px;background:repeating-linear-gradient(-45deg,#111 0 12px,var(--y) 12px 24px);border-bottom:3px solid var(--rule)}
+.sign-in{padding:14px 16px 16px}
+.sign .lab{font-size:15px;font-weight:600}
+.sign .lab.rule{margin-top:14px;padding-top:10px;border-top:1px solid var(--hair)}
+.sign .big{font-size:clamp(44px,14vw,68px);font-weight:800;line-height:.95;text-transform:uppercase;margin:2px 0 6px}
+.sign .sub{font-size:17px;font-weight:500}
+.bars{display:grid;gap:10px;margin-top:8px}
+.bar .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px}
+.bar .row strong{font-size:22px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar .trk{height:18px;border:2px solid var(--rule);margin-top:2px}
+.bar .fill{height:100%;background:repeating-linear-gradient(90deg,var(--mute) 0 2px,transparent 2px 6px);transition:width .4s}
+.bar.win .fill{background:var(--y);border-right:2px solid var(--rule)}
+@media(prefers-reduced-motion:reduce){.bar .fill{transition:none}}
+
+/* ledger with dotted leaders */
+.ledger{margin:0}
+.ledger div{display:flex;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px solid var(--hair)}
+.ledger dt{flex:none;font-size:16px}
+.ledger div::after{content:"";order:1;flex:1;border-bottom:2px dotted var(--mute);transform:translateY(-4px)}
+.ledger dd{order:2;margin:0;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+dd.in{color:var(--in)}dd.out{color:var(--out)}
+
+/* limit = folding ruler, one tick per 5.000 € */
+.limit{padding-top:12px}
+.ruler{position:relative;height:30px;border:2px solid var(--rule)}
+.ruler::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/17 - 2px),var(--rule) calc(100%/17 - 2px) calc(100%/17));pointer-events:none}
+.ruler .fill{height:100%;background:var(--y)}
+.ruler .fill.warn{background:var(--out)}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:4px 0 6px;font-variant-numeric:tabular-nums}
+
+/* lists */
+.list{border-top:3px solid var(--rule)}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border:0;border-bottom:1px solid var(--hair);cursor:pointer;width:100%;background:none;text-align:left}
+.item:active{background:var(--field)}
+.thumb{width:44px;height:44px;border:2px solid var(--rule);object-fit:cover;display:grid;place-items:center;font:700 14px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.item .d{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .s{display:block;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amt{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.amt.in{color:var(--in)}.amt.out{color:var(--out)}
+.month{font-size:18px;font-weight:700;text-transform:uppercase;margin:22px 0 0;padding-bottom:4px}
+.empty{padding:28px 0;color:var(--mute)}
+
+/* segmented filter */
+.seg{display:flex;border:2px solid var(--rule)}
+.seg button{flex:1;border:0;border-left:2px solid var(--rule);background:none;min-height:44px;font-size:18px;font-weight:700;text-transform:uppercase;cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button.on{background:var(--ink);color:var(--bg)}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--hair);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th{font-size:16px;font-weight:700;text-transform:uppercase;border-bottom:2px solid var(--rule)}
+th:first-child,td:first-child{text-align:left;white-space:normal;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+tr.tot td{font-weight:700;font-size:17px;border-top:3px solid var(--rule);border-bottom:0;background:var(--y);color:#111;padding-block:10px}
+tr.tot td:first-child{padding-left:8px}tr.tot td:last-child{padding-right:8px}
+.scroll{overflow-x:auto}
+.card{margin:14px 0}
+
+/* forms */
+label{display:block;font-size:15px;font-weight:600;margin:14px 0 4px}
+input,select,textarea{width:100%;min-height:48px;font-size:17px;border:2px solid var(--rule);padding:10px 12px;background:var(--bg)}
+input[type=file]{border-style:dashed;background:var(--field)}
+input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--y);outline-offset:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.check{display:flex;gap:10px;align-items:center;font-weight:500}
+.check input{width:24px;min-height:24px;height:24px;accent-color:#111}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 18px;border:2px solid var(--rule);background:var(--bg);font-size:19px;font-weight:700;text-transform:uppercase;cursor:pointer}
+.btn.pri{background:var(--y);color:#111;border-color:#111}
+.btn.del{color:var(--out)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btns .btn{flex:1}
+
+/* add button + tab bar */
+.fab{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:62px;height:62px;border:3px solid #111;background:var(--y);color:#111;font:600 40px/1 Barlow,sans-serif;z-index:6;cursor:pointer}
+.fab:active{transform:translateY(2px)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#111;padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs button{border:0;background:none;min-height:60px;font-size:17px;font-weight:700;text-transform:uppercase;color:#9a9a9a;border-top:4px solid transparent;cursor:pointer}
+.tabs button.on{color:#fff;border-top-color:var(--y)}
+
+/* sheet */
+dialog{border:0;border-top:4px solid var(--y);padding:0;width:100%;max-width:640px;margin:auto auto 0;max-height:92svh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.sheet{padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.sheet h3{margin:0 0 12px;font-size:26px;font-weight:800;text-transform:uppercase}
+.photo{display:block;width:100%;max-height:220px;object-fit:contain;border:2px solid var(--rule);background:var(--field);margin-top:8px}
+#toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#111;color:#fff;border-left:6px solid var(--y);padding:10px 16px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+#toast.show{opacity:1}
+
+/* engraving plate at the top of each tab */
+.plate{margin:-16px -16px 16px;border-bottom:3px solid var(--rule);position:relative;background:#e9e4d8}
+.plate img{display:block;width:100%;height:clamp(150px,34vw,240px);object-fit:cover;object-position:50% 45%;filter:grayscale(1) contrast(1.08)}
+.plate figcaption{position:absolute;left:0;bottom:0;background:var(--bg);color:var(--ink);font-size:13px;padding:3px 8px 2px 16px;border-top:2px solid var(--rule);border-right:2px solid var(--rule)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .plate img{filter:grayscale(1) invert(.9) contrast(1.1)}}
+:root[data-theme=dark] .plate img{filter:grayscale(1) invert(.9) contrast(1.1)}

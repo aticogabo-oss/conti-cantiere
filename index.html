@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conti Cantiere</title>
+<meta name="claude:search" content="Mobile bookkeeping app for a self-employed renovation builder in Italy. Log invoices and site expenses with a photo of the receipt, see totals per building site, track the 85,000 euro flat-rate limit and compare the forfettario and ordinario tax regimes. Styled like an Italian building-site sign: black and white with site-yellow accents, in Italian or Spanish.">
+
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Conti">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1 id="title">Conti Cantiere</h1>
+  <select id="year" aria-label="Anno"></select>
+</header>
+
+<main id="view"></main>
+
+<button id="fab" class="fab" aria-label="+">+</button>
+
+<nav class="tabs">
+  <button data-v="home" class="on"><span data-t="tabHome"></span></button>
+  <button data-v="movs"><span data-t="tabMovs"></span></button>
+  <button data-v="sim"><span data-t="tabSim"></span></button>
+  <button data-v="set"><span data-t="tabSet"></span></button>
+</nav>
+
+<dialog id="sheet"></dialog>
+<div id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
