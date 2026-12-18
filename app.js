@@ -58,7 +58,7 @@ const T = {
     sites: 'Per cantiere', noSite: 'Generale',
     all: 'Tutti', ins: 'Entrate', outs: 'Spese',
     empty: 'Nessun movimento. Tocca + per aggiungere uno scontrino o una fattura.',
-    newMov: 'Nuovo movimento', editMov: 'Modifica movimento',
+    newMov: 'Nuovo movimento', newQuo: 'Nuovo preventivo', editMov: 'Modifica movimento',
     type: 'Tipo', tIn: 'Entrata', tOut: 'Spesa',
     date: 'Data', desc: 'Descrizione', site: 'Cantiere', net: 'Importo senza IVA (€)', vat: 'IVA',
     vatRc: 'Reverse charge / esente', cat: 'Categoria', wh: 'Ritenuta bonifico (bonus edilizi)',
@@ -105,7 +105,7 @@ const T = {
     sites: 'Por obra', noSite: 'General',
     all: 'Todos', ins: 'Ingresos', outs: 'Gastos',
     empty: 'No hay movimientos. Toca + para agregar un ticket o una factura.',
-    newMov: 'Nuevo movimiento', editMov: 'Editar movimiento',
+    newMov: 'Nuevo movimiento', newQuo: 'Nuevo presupuesto', editMov: 'Editar movimiento',
     type: 'Tipo', tIn: 'Ingreso', tOut: 'Gasto',
     date: 'Fecha', desc: 'Descripción', site: 'Obra', net: 'Importe sin IVA (€)', vat: 'IVA',
     vatRc: 'Reverse charge / exento', cat: 'Categoría', wh: 'Retención del banco (bonos de obra)',
@@ -209,7 +209,10 @@ function render() {
   view.oninput = view.onchange = null;
   labels(); fillYears();
   document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === cur));
-  $('#fab').style.display = (cur === 'home' || cur === 'movs' || (cur === 'quo' && !qEdit)) ? '' : 'none';
+  const showFab = cur === 'home' || cur === 'movs' || (cur === 'quo' && !qEdit);
+  $('#fab').style.display = showFab ? '' : 'none';
+  document.body.classList.toggle('has-fab', showFab);
+  $('#fab').innerHTML = '<b>+</b> ' + t(cur === 'quo' ? 'newQuo' : 'newMov');
   ({ home: renderHome, movs: renderMovs, quo: renderQuotes, sim: renderSim, set: renderSet })[cur]();
   const p = PLATES[cur];
   if (p && !qEdit) view.insertAdjacentHTML('afterbegin', `<figure class="plate"><img src="${p.src}" alt="${esc(p.cap)}" style="object-position:${p.pos}"><figcaption>${esc(p.cap)}</figcaption></figure>`);
