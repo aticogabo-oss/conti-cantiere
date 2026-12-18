@@ -131,3 +131,59 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .plate img{filter:grayscale(1) invert(.9) contrast(1.1)}}
 :root[data-theme=dark] .plate img{filter:grayscale(1) invert(.9) contrast(1.1)}
 .photo[hidden]{display:none}
+
+/* five tabs */
+.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tabs button{font-size:clamp(11px,3.2vw,17px);padding:0 1px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* quotes */
+.back{border:0;background:none;padding:8px 0;font:700 18px "Barlow Condensed",sans-serif;text-transform:uppercase;cursor:pointer;min-height:44px}
+.seg.st button{font-size:15px;padding:0 2px}
+.thumb.st-draft{background:var(--field)}.thumb.st-sent{background:#fff3c4;color:#111}.thumb.st-ok{background:var(--y);color:#111}.thumb.st-no{color:var(--mute);border-color:var(--mute);text-decoration:line-through}
+.qitem{border:2px solid var(--rule);padding:10px;margin-top:12px}
+.qi-top{display:flex;gap:8px}
+.qi-top input{flex:1}
+.x{flex:none;width:48px;border:2px solid var(--rule);background:var(--bg);font-size:26px;line-height:1;cursor:pointer;color:var(--out)}
+.qi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.qi-grid label{margin:4px 0 0;font-size:13px;font-weight:600}
+.qi-grid input,.qi-grid select{margin-top:3px;min-height:44px;font-size:16px;padding:8px 10px}
+.qi-sum{text-align:right;font:700 20px "Barlow Condensed",sans-serif;margin-top:6px;font-variant-numeric:tabular-nums}
+textarea{resize:vertical;font-size:16px}
+.billbox{border:2px solid var(--rule);border-left:8px solid var(--y);padding:12px}
+.btn[disabled]{opacity:.4;cursor:default}
+
+/* quote document (white paper in both themes) */
+#print{position:fixed;inset:0;z-index:30;overflow:auto;background:#d9d9d9;padding:0 0 40px}
+body.pv{overflow:hidden}
+.ptools{position:sticky;top:0;display:flex;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;background:#111;z-index:2}
+.ptools .btn{flex:1;min-height:46px;font-size:16px;padding:0 6px}
+.ptools .btn:not(.pri){background:#111;color:#fff;border-color:#fff}
+.doc{background:#fff;color:#111;max-width:800px;margin:14px auto;padding:28px 24px;font:14px/1.45 Barlow,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.dh{display:flex;justify-content:space-between;gap:16px;border-bottom:4px solid #111;padding-bottom:12px;flex-wrap:wrap}
+.dn{font:800 24px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.dt{text-align:right}
+.dk{font:800 26px/1 "Barlow Condensed",sans-serif;background:#ffcc00;padding:4px 8px;display:inline-block;margin-bottom:4px}
+.dto{margin:16px 0 10px 45%}
+.dl{color:#555;font-size:13px}
+.dtab{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+.dtab th{border-bottom:2px solid #111;text-align:right;padding:6px 4px;font:700 14px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.dtab td{border-bottom:1px solid #ddd;padding:6px 4px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dtab th:first-child,.dtab td:first-child{text-align:left;white-space:normal}
+.dsum{margin:12px 0 6px auto;border-collapse:collapse;min-width:240px;font-variant-numeric:tabular-nums}
+.dsum td{padding:5px 8px;text-align:right;border-bottom:1px solid #ddd;white-space:nowrap}
+.dsum td:first-child{text-align:left}
+.dsum tr.g td{background:#ffcc00;font-weight:700;font-size:16px;border-top:2px solid #111}
+.doc h4{font:800 16px "Barlow Condensed",sans-serif;text-transform:uppercase;margin:16px 0 4px;border-bottom:2px solid #111}
+.doc ul{margin:4px 0;padding-left:18px}
+.doc .small{color:#444;font-size:12px}
+.sig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px;font-size:13px}
+.sig span{display:block;border-bottom:1px solid #111;height:40px}
+@media(max-width:520px){.dto{margin-left:0}.doc{padding:18px 14px}.dtab th:nth-child(2),.dtab td:nth-child(2){display:none}}
+@media print{
+  body>*:not(#print){display:none!important}
+  #print{position:static;background:#fff;padding:0;overflow:visible}
+  .ptools{display:none}
+  .doc{box-shadow:none;margin:0;max-width:none;padding:0}
+  .dtab th:nth-child(2),.dtab td:nth-child(2){display:table-cell}.dto{margin-left:45%}
+  @page{margin:16mm}
+}

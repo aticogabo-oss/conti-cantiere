@@ -23,6 +23,25 @@ const PLATES = {};
 // ---------- Texts ----------
 const T = {
   it: {
+    tabQuo: 'Preventivi',
+    qTitle: 'Preventivi', qOpen: 'Aperti (bozza o inviati)', qWon: 'Accettati', qToBill: 'Da fatturare',
+    qEmpty: 'Nessun preventivo. Tocca + per crearne uno.', qBack: '‹ Preventivi',
+    st: { draft: 'Bozza', sent: 'Inviato', ok: 'Accettato', no: 'Rifiutato' },
+    client: 'Cliente', clientAddr: 'Indirizzo cliente', clientType: 'Tipo di cliente',
+    ctypes: { priv: 'Privato (casa)', imp: 'Impresa edile (subappalto)', alt: 'Altro' },
+    jobTitle: 'Lavori', validity: 'Validità (giorni)', items: 'Voci', addItem: '+ Aggiungi voce',
+    iDesc: 'Descrizione', iQty: 'Quantità', iUnit: 'Unità', iPrice: 'Prezzo unitario (€)', iKind: 'Tipo',
+    kinds: { lab: 'Lavoro', mat: 'Materiale' }, qVat: 'IVA del preventivo',
+    qVats: { '10': '10% – ristrutturazione casa', '22': '22%', '4': '4%', rc: 'Reverse charge (subappalto)', forf: 'Senza IVA (forfettario)' },
+    deposit: 'Acconto all\'accettazione (%)', matCost: 'Costo materiali previsto (€)', notes: 'Note per il cliente',
+    qNet: 'Imponibile', qVatAmt: 'IVA', qTot: 'Totale', qMargin: 'Guadagno stimato', qMarginNote: 'imponibile meno materiali previsti',
+    labour: 'di cui lavoro', materials: 'di cui materiali',
+    preview: 'Vedi / Stampa PDF', duplicate: 'Duplica', billDep: 'Fattura acconto', billRest: 'Fattura saldo',
+    billed: 'Già fatturato: {x}', billedNote: 'Crea l\'entrata nei Movimenti. La fattura elettronica va emessa comunque con il programma del commercialista.',
+    actual: 'Spese reali registrate su questo cantiere: {x}', print: 'Stampa o salva PDF', share: 'Condividi testo', close: 'Chiudi',
+    copied: 'Testo copiato', billCreated: 'Entrata creata in Movimenti', needItems: 'Aggiungi almeno una voce',
+    regime: 'Regime attuale', biz: 'Dati dell\'impresa (per i preventivi)', bizName: 'Nome o ragione sociale', bizAddr: 'Indirizzo',
+    bizPiva: 'Partita IVA', bizTel: 'Telefono', bizMail: 'Email',
     tabHome: 'Riepilogo', tabMovs: 'Movimenti', tabSim: 'Regime', tabSet: 'Impostazioni',
     betterIs: 'Quest\'anno ti conviene', forf: 'Forfettario', ord: 'Ordinario',
     moreInPocket: 'ti restano circa {x} in più', inPocket: 'In tasca',
@@ -51,6 +70,25 @@ const T = {
     dataLocal: 'I dati restano solo su questo telefono. Esporta il CSV ogni tanto come copia.'
   },
   es: {
+    tabQuo: 'Presupuestos',
+    qTitle: 'Presupuestos', qOpen: 'Abiertos (borrador o enviados)', qWon: 'Aceptados', qToBill: 'Por facturar',
+    qEmpty: 'No hay presupuestos. Toca + para crear uno.', qBack: '‹ Presupuestos',
+    st: { draft: 'Borrador', sent: 'Enviado', ok: 'Aceptado', no: 'Rechazado' },
+    client: 'Cliente', clientAddr: 'Dirección del cliente', clientType: 'Tipo de cliente',
+    ctypes: { priv: 'Particular (vivienda)', imp: 'Empresa de construcción (subcontrato)', alt: 'Otro' },
+    jobTitle: 'Trabajos', validity: 'Validez (días)', items: 'Partidas', addItem: '+ Agregar partida',
+    iDesc: 'Descripción', iQty: 'Cantidad', iUnit: 'Unidad', iPrice: 'Precio unitario (€)', iKind: 'Tipo',
+    kinds: { lab: 'Mano de obra', mat: 'Material' }, qVat: 'IVA del presupuesto',
+    qVats: { '10': '10% – remodelación de vivienda', '22': '22%', '4': '4%', rc: 'Reverse charge (subcontrato)', forf: 'Sin IVA (forfettario)' },
+    deposit: 'Adelanto al aceptar (%)', matCost: 'Costo previsto de materiales (€)', notes: 'Notas para el cliente',
+    qNet: 'Base imponible', qVatAmt: 'IVA', qTot: 'Total', qMargin: 'Ganancia estimada', qMarginNote: 'base imponible menos materiales previstos',
+    labour: 'mano de obra', materials: 'materiales',
+    preview: 'Ver / Imprimir PDF', duplicate: 'Duplicar', billDep: 'Facturar adelanto', billRest: 'Facturar saldo',
+    billed: 'Ya facturado: {x}', billedNote: 'Crea el ingreso en Movimientos. La factura electrónica igual se emite con el programa del commercialista.',
+    actual: 'Gastos reales registrados en esta obra: {x}', print: 'Imprimir o guardar PDF', share: 'Compartir texto', close: 'Cerrar',
+    copied: 'Texto copiado', billCreated: 'Ingreso creado en Movimientos', needItems: 'Agrega al menos una partida',
+    regime: 'Régimen actual', biz: 'Datos de la empresa (para los presupuestos)', bizName: 'Nombre o razón social', bizAddr: 'Dirección',
+    bizPiva: 'Partita IVA', bizTel: 'Teléfono', bizMail: 'Email',
     tabHome: 'Resumen', tabMovs: 'Movimientos', tabSim: 'Régimen', tabSet: 'Ajustes',
     betterIs: 'Este año te conviene', forf: 'Forfettario', ord: 'Ordinario',
     moreInPocket: 'te quedan unos {x} más', inPocket: 'En el bolsillo',
@@ -83,8 +121,9 @@ const T = {
 // ---------- Settings ----------
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const thisYear = new Date().getFullYear();
-let S = { lang: 'it', startYear: thisYear - 6, inpsCut: false, addiz: 2.3, sample: false };
+let S = { lang: 'it', startYear: thisYear - 6, inpsCut: false, addiz: 2.3, sample: false, regime: 'ord', biz: { name: '', addr: '', piva: '', tel: '', mail: '' } };
 try { Object.assign(S, JSON.parse(localStorage.getItem('cc-settings') || '{}')); } catch (e) {}
+S.biz = Object.assign({ name: '', addr: '', piva: '', tel: '', mail: '' }, S.biz);
 const saveS = () => { try { localStorage.setItem('cc-settings', JSON.stringify(S)); } catch (e) {} };
 const t = (k, x) => { const v = T[S.lang][k] ?? T.it[k]; return x === undefined ? v : v.replace('{x}', x); };
 const eur = n => new Intl.NumberFormat(S.lang === 'it' ? 'it-IT' : 'es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(Math.round(n || 0));
@@ -93,15 +132,22 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 // ---------- Storage (IndexedDB, photos included) ----------
 let db = null, movs = [];
 const openDB = () => new Promise((res, rej) => {
-  const r = indexedDB.open('conti-cantiere', 1);
-  r.onupgradeneeded = () => r.result.createObjectStore('movs', { keyPath: 'id' });
+  const r = indexedDB.open('conti-cantiere', 2);
+  r.onupgradeneeded = () => {
+    const d = r.result;
+    if (!d.objectStoreNames.contains('movs')) d.createObjectStore('movs', { keyPath: 'id' });
+    if (!d.objectStoreNames.contains('quotes')) d.createObjectStore('quotes', { keyPath: 'id' });
+  };
   r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
 });
-const tx = (mode, fn) => new Promise((res, rej) => {
-  const s = db.transaction('movs', mode).objectStore('movs'); const r = fn(s);
+const tx = (mode, fn, store = 'movs') => new Promise((res, rej) => {
+  const s = db.transaction(store, mode).objectStore(store); const r = fn(s);
   r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
 });
-const loadAll = async () => { movs = db ? await tx('readonly', s => s.getAll()) : movs; };
+let quotes = [];
+const loadAll = async () => { if (db) { movs = await tx('readonly', s => s.getAll()); quotes = await tx('readonly', s => s.getAll(), 'quotes'); } };
+const putQ = async q => { if (db) await tx('readwrite', s => s.put(q), 'quotes'); else { quotes = quotes.filter(x => x.id !== q.id); quotes.push(q); } };
+const removeQ = async id => { if (db) await tx('readwrite', s => s.delete(id), 'quotes'); else quotes = quotes.filter(x => x.id !== id); };
 const put = async m => { if (db) await tx('readwrite', s => s.put(m)); else { movs = movs.filter(x => x.id !== m.id); movs.push(m); } };
 const remove = async id => { if (db) await tx('readwrite', s => s.delete(id)); else movs = movs.filter(x => x.id !== id); };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -141,7 +187,7 @@ function compare(rev, costs, costsVat, dedShare, vatRecShare, year) {
 
 // ---------- UI ----------
 const $ = s => document.querySelector(s), view = $('#view');
-let cur = 'home', filter = 'all', year = thisYear, simOverride = null;
+let cur = 'home', filter = 'all', year = thisYear, simOverride = null, qEdit = null;
 
 function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('show'), 1800); }
 function fillYears() {
@@ -153,10 +199,11 @@ function labels() {
   document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
 }
 function render() {
+  view.oninput = view.onchange = null;
   labels(); fillYears();
   document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === cur));
-  $('#fab').style.display = cur === 'home' || cur === 'movs' ? '' : 'none';
-  ({ home: renderHome, movs: renderMovs, sim: renderSim, set: renderSet })[cur]();
+  $('#fab').style.display = (cur === 'home' || cur === 'movs' || (cur === 'quo' && !qEdit)) ? '' : 'none';
+  ({ home: renderHome, movs: renderMovs, quo: renderQuotes, sim: renderSim, set: renderSet })[cur]();
   const p = PLATES[cur];
   if (p) view.insertAdjacentHTML('afterbegin', `<figure class="plate"><img src="${p.src}" alt="${esc(p.cap)}"><figcaption>${esc(p.cap)}</figcaption></figure>`);
 }
@@ -258,6 +305,13 @@ function renderSet() {
     <label for="o-start">${t('startYear')}</label><input id="o-start" type="number" inputmode="numeric" value="${S.startYear}">
     <label for="o-add">${t('addiz')}</label><input id="o-add" type="number" step="0.1" inputmode="decimal" value="${S.addiz}">
     <label class="check"><input id="o-cut" type="checkbox" ${S.inpsCut ? 'checked' : ''}> ${t('inpsCut')}</label>
+    <label for="o-reg">${t('regime')}</label>
+    <select id="o-reg"><option value="ord">${t('ord')}</option><option value="forf">${t('forf')}</option></select>
+  </div>
+  <h2>${t('biz')}</h2>
+  <div class="card">
+    ${[['name', 'bizName'], ['addr', 'bizAddr'], ['piva', 'bizPiva'], ['tel', 'bizTel'], ['mail', 'bizMail']].map(([k, l]) =>
+      `<label for="b-${k}">${t(l)}</label><input id="b-${k}" data-b="${k}" value="${esc(S.biz[k])}" ${k === 'tel' ? 'type="tel"' : k === 'mail' ? 'type="email"' : ''}>`).join('')}
   </div>
   <div class="card">
     <p class="small" style="margin-top:0">${t('dataLocal')}</p>
@@ -273,12 +327,16 @@ function renderSet() {
   $('#o-start').onchange = e => { S.startYear = +e.target.value || thisYear; saveS(); };
   $('#o-add').onchange = e => { S.addiz = +e.target.value || 0; saveS(); };
   $('#o-cut').onchange = e => { S.inpsCut = e.target.checked; saveS(); };
+  $('#o-reg').value = S.regime;
+  $('#o-reg').onchange = e => { S.regime = e.target.value; saveS(); };
+  view.querySelectorAll('[data-b]').forEach(el => el.onchange = () => { S.biz[el.dataset.b] = el.value.trim(); saveS(); });
   $('#o-exp').onclick = exportCSV;
   $('#o-sample').onclick = async () => { await seed(); toast(t('saved')); render(); };
   let armed = false;
   $('#o-wipe').onclick = async e => {
     if (!armed) { armed = true; e.target.textContent = t('wipeAsk'); return; }
     for (const m of movs) await remove(m.id);
+    for (const q of quotes) await removeQ(q.id);
     S.sample = false; saveS(); await loadAll(); toast(t('deleted')); render();
   };
 }
@@ -356,6 +414,247 @@ function openSheet(m) {
   dlg.showModal();
 }
 
+// ---------- Quotes (preventivi) ----------
+const VATP = { '22': 22, '10': 10, '4': 4, rc: 0, forf: 0 };
+const UNITS = ['m²', 'ml', 'm³', 'pz', 'h', 'kg', 'a corpo'];
+const eur2 = n => new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' }).format(n || 0);
+const fmtD = d => d ? d.split('-').reverse().join('/') : '';
+function qCalc(q) {
+  let net = 0, lab = 0, mat = 0;
+  for (const it of q.items) { const v = (+it.qty || 0) * (+it.price || 0); net += v; if (it.kind === 'mat') mat += v; else lab += v; }
+  const vat = net * (VATP[q.vat] ?? 0) / 100;
+  const billed = movs.filter(m => m.quoteId === q.id).reduce((a, m) => a + m.net, 0);
+  const actual = q.site ? movs.filter(m => m.type === 'out' && m.site === q.site).reduce((a, m) => a + m.net, 0) : 0;
+  return { net, lab, mat, vat, tot: net + vat, margin: net - (+q.matCost || 0), billed, actual };
+}
+function nextNum() {
+  const y = String(thisYear), n = quotes.filter(q => (q.num || '').startsWith(y)).map(q => +q.num.split('-')[1] || 0);
+  return `${y}-${String((n.length ? Math.max(...n) : 0) + 1).padStart(3, '0')}`;
+}
+function knownItems() {
+  const map = {};
+  for (const q of quotes) for (const it of q.items) if (it.desc) map[it.desc] = it;
+  return map;
+}
+function openQuote(q) {
+  qEdit = q ? JSON.parse(JSON.stringify(q)) : {
+    id: uid(), num: nextNum(), date: today(), status: 'draft', client: '', clientAddr: '', ctype: 'priv', site: '', title: '',
+    validity: 30, vat: S.regime === 'forf' ? 'forf' : '10', deposit: 30, matCost: '', notes: '',
+    items: [{ desc: '', qty: 1, unit: 'm²', price: '', kind: 'lab' }]
+  };
+  cur = 'quo'; render(); window.scrollTo(0, 0);
+}
+async function saveQuote() {
+  const q = qEdit; if (!q) return;
+  const empty = !q.client && !q.title && !q.items.some(i => i.desc || +i.price);
+  if (empty) return;
+  q.items = q.items.filter(i => i.desc || +i.price);
+  if (!q.items.length) q.items.push({ desc: '', qty: 1, unit: 'm²', price: '', kind: 'lab' });
+  await putQ(JSON.parse(JSON.stringify(q))); await loadAll();
+}
+let qSaveT;
+const qAutosave = () => { clearTimeout(qSaveT); qSaveT = setTimeout(saveQuote, 500); };
+
+function renderQuotes() {
+  if (qEdit) return renderQuoteEdit();
+  const list = [...quotes].sort((a, b) => (b.num || '').localeCompare(a.num || ''));
+  let open = 0, won = 0, toBill = 0;
+  for (const q of list) {
+    const c = qCalc(q);
+    if (q.status === 'draft' || q.status === 'sent') open += c.net;
+    if (q.status === 'ok') { won += c.net; toBill += Math.max(0, c.net - c.billed); }
+  }
+  view.innerHTML = `<h2 style="margin-top:4px">${t('qTitle')}</h2>
+  <dl class="ledger">
+    <div><dt>${t('qOpen')}</dt><dd>${eur(open)}</dd></div>
+    <div><dt>${t('qWon')}</dt><dd class="in">${eur(won)}</dd></div>
+    <div><dt>${t('qToBill')}</dt><dd>${eur(toBill)}</dd></div>
+  </dl>
+  ${list.length ? `<div class="list" style="margin-top:18px">${list.map(q => {
+    const c = qCalc(q);
+    return `<button class="item" data-q="${esc(q.id)}"><span class="thumb st-${esc(q.status)}">${esc(t('st')[q.status].slice(0, 3))}</span><span><span class="d">${esc(q.title || q.client || '—')}</span><span class="s">${esc(q.num)} · ${esc(q.client)}${q.site ? ' · ' + esc(q.site) : ''}</span></span><span class="amt">${eur(c.tot)}</span></button>`;
+  }).join('')}</div>` : `<div class="empty">${t('qEmpty')}</div>`}`;
+}
+
+function itemRows(q, known) {
+  return q.items.map((it, i) => `<div class="qitem">
+    <div class="qi-top"><input data-i="${i}" data-f="desc" list="q-known" placeholder="${esc(t('iDesc'))}" aria-label="${esc(t('iDesc'))}" value="${esc(it.desc)}">
+      <button type="button" class="x" data-del="${i}" aria-label="${esc(t('del'))}">×</button></div>
+    <div class="qi-grid">
+      <label>${t('iQty')}<input data-i="${i}" data-f="qty" type="number" step="0.01" inputmode="decimal" value="${esc(it.qty)}"></label>
+      <label>${t('iUnit')}<select data-i="${i}" data-f="unit">${UNITS.map(u => `<option ${u === it.unit ? 'selected' : ''}>${u}</option>`).join('')}</select></label>
+      <label>${t('iPrice')}<input data-i="${i}" data-f="price" type="number" step="0.01" inputmode="decimal" value="${esc(it.price)}"></label>
+      <label>${t('iKind')}<select data-i="${i}" data-f="kind">${Object.entries(t('kinds')).map(([k, v]) => `<option value="${k}" ${k === it.kind ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+    </div>
+    <div class="qi-sum" id="qs-${i}">${eur2((+it.qty || 0) * (+it.price || 0))}</div>
+  </div>`).join('') + `<datalist id="q-known">${Object.keys(known).map(d => `<option value="${esc(d)}">`).join('')}</datalist>`;
+}
+
+function renderQuoteEdit() {
+  const q = qEdit, known = knownItems();
+  const sites = [...new Set([...movs.map(x => x.site), ...quotes.map(x => x.site)].filter(Boolean))];
+  view.innerHTML = `<button class="back" id="q-back">${t('qBack')}</button>
+  <h2 style="margin-top:8px">${esc(q.num)}</h2>
+  <div class="seg st" style="margin-top:12px">${Object.entries(t('st')).map(([k, v]) => `<button type="button" data-st="${k}" class="${q.status === k ? 'on' : ''}">${v}</button>`).join('')}</div>
+  <label for="q-client">${t('client')}</label><input id="q-client" data-k="client" value="${esc(q.client)}">
+  <label for="q-caddr">${t('clientAddr')}</label><input id="q-caddr" data-k="clientAddr" value="${esc(q.clientAddr)}">
+  <label for="q-ctype">${t('clientType')}</label><select id="q-ctype" data-k="ctype">${Object.entries(t('ctypes')).map(([k, v]) => `<option value="${k}" ${k === q.ctype ? 'selected' : ''}>${v}</option>`).join('')}</select>
+  <label for="q-title">${t('jobTitle')}</label><input id="q-title" data-k="title" value="${esc(q.title)}">
+  <div class="two">
+    <div><label for="q-site">${t('site')}</label><input id="q-site" data-k="site" list="q-sites" value="${esc(q.site)}"><datalist id="q-sites">${sites.map(s => `<option value="${esc(s)}">`).join('')}</datalist></div>
+    <div><label for="q-date">${t('date')}</label><input id="q-date" data-k="date" type="date" value="${esc(q.date)}"></div>
+  </div>
+  <h2>${t('items')}</h2>
+  <div id="q-items">${itemRows(q, known)}</div>
+  <button type="button" class="btn" id="q-add" style="width:100%;margin-top:12px">${t('addItem')}</button>
+  <h2>${t('qTot')}</h2>
+  <label for="q-vat">${t('qVat')}</label><select id="q-vat" data-k="vat">${Object.entries(t('qVats')).map(([k, v]) => `<option value="${k}" ${k === q.vat ? 'selected' : ''}>${v}</option>`).join('')}</select>
+  <div class="two">
+    <div><label for="q-dep">${t('deposit')}</label><input id="q-dep" data-k="deposit" type="number" inputmode="numeric" value="${esc(q.deposit)}"></div>
+    <div><label for="q-val">${t('validity')}</label><input id="q-val" data-k="validity" type="number" inputmode="numeric" value="${esc(q.validity)}"></div>
+  </div>
+  <label for="q-mat">${t('matCost')}</label><input id="q-mat" data-k="matCost" type="number" step="0.01" inputmode="decimal" value="${esc(q.matCost)}">
+  <label for="q-notes">${t('notes')}</label><textarea id="q-notes" data-k="notes" rows="3">${esc(q.notes)}</textarea>
+  <div id="q-tot"></div>
+  <div class="btns" style="flex-direction:column">
+    <button class="btn pri" id="q-prev">${t('preview')}</button>
+    <div id="q-bill"></div>
+    <div class="btns" style="margin-top:0"><button class="btn" id="q-dup">${t('duplicate')}</button><button class="btn del" id="q-del">${t('del')}</button></div>
+  </div>`;
+  const tot = () => {
+    const c = qCalc(q);
+    $('#q-tot').innerHTML = `<section class="sign" style="margin-top:18px"><div class="tape"></div><div class="sign-in">
+      <dl class="ledger">
+        <div><dt>${t('qNet')}</dt><dd>${eur2(c.net)}</dd></div>
+        <div><dt>${t('qVatAmt')}</dt><dd>${eur2(c.vat)}</dd></div>
+        <div><dt><b>${t('qTot')}</b></dt><dd>${eur2(c.tot)}</dd></div>
+      </dl>
+      <div class="lab rule">${t('qMargin')}</div>
+      <div class="big" style="font-size:clamp(36px,11vw,52px)">${eur(c.margin)}</div>
+      <div class="small">${t('qMarginNote')} · ${t('labour')} ${eur(c.lab)} · ${t('materials')} ${eur(c.mat)}</div>
+      ${q.site && c.actual ? `<div class="small" style="margin-top:6px">${t('actual', eur(c.actual))}</div>` : ''}
+    </div></section>`;
+    $('#q-bill').innerHTML = q.status === 'ok' ? `<div class="billbox">
+      <div><b>${t('billed', eur2(c.billed))}</b> / ${eur2(c.net)}</div>
+      <div class="btns" style="margin-top:8px"><button class="btn" id="q-bdep" ${c.billed > 0 ? 'disabled' : ''}>${t('billDep')} ${esc(q.deposit)}%</button><button class="btn" id="q-brest" ${c.net - c.billed < 0.5 ? 'disabled' : ''}>${t('billRest')}</button></div>
+      <p class="small" style="margin:8px 0 0">${t('billedNote')}</p></div>` : '';
+    const bd = $('#q-bdep'), br = $('#q-brest');
+    if (bd) bd.onclick = () => bill(q, 'dep');
+    if (br) br.onclick = () => bill(q, 'rest');
+    q.items.forEach((it, i) => { const el = $('#qs-' + i); if (el) el.textContent = eur2((+it.qty || 0) * (+it.price || 0)); });
+  };
+  tot();
+  view.oninput = e => {
+    const el = e.target;
+    if (el.dataset.k) {
+      q[el.dataset.k] = el.value;
+      if (el.dataset.k === 'ctype' && S.regime !== 'forf') { q.vat = { priv: '10', imp: 'rc', alt: '22' }[el.value]; $('#q-vat').value = q.vat; }
+    } else if (el.dataset.i !== undefined) {
+      const it = q.items[+el.dataset.i]; it[el.dataset.f] = el.value;
+      if (el.dataset.f === 'desc' && known[el.value] && !+it.price) {
+        const k = known[el.value]; Object.assign(it, { unit: k.unit, price: k.price, kind: k.kind });
+        $('#q-items').innerHTML = itemRows(q, known);
+      }
+    } else return;
+    tot(); qAutosave();
+  };
+  view.onchange = view.oninput;
+  $('#q-items').onclick = e => { const d = e.target.closest('[data-del]'); if (!d) return; q.items.splice(+d.dataset.del, 1); if (!q.items.length) q.items.push({ desc: '', qty: 1, unit: 'm²', price: '', kind: 'lab' }); $('#q-items').innerHTML = itemRows(q, known); tot(); qAutosave(); };
+  $('#q-add').onclick = () => { q.items.push({ desc: '', qty: 1, unit: q.items.at(-1)?.unit || 'm²', price: '', kind: 'lab' }); $('#q-items').innerHTML = itemRows(q, known); const ins = view.querySelectorAll('[data-f=desc]'); ins[ins.length - 1].focus(); };
+  view.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { q.status = b.dataset.st; view.querySelectorAll('[data-st]').forEach(x => x.classList.toggle('on', x === b)); tot(); qAutosave(); });
+  $('#q-back').onclick = async () => { await saveQuote(); qEdit = null; view.oninput = view.onchange = null; render(); window.scrollTo(0, 0); };
+  $('#q-prev').onclick = async () => { if (!q.items.some(i => +i.price)) { toast(t('needItems')); return; } await saveQuote(); showDoc(q); };
+  $('#q-dup').onclick = async () => { await saveQuote(); const c = JSON.parse(JSON.stringify(q)); Object.assign(c, { id: uid(), num: nextNum(), date: today(), status: 'draft' }); qEdit = c; await putQ(c); await loadAll(); render(); window.scrollTo(0, 0); toast(t('saved')); };
+  let armed = false;
+  $('#q-del').onclick = async e => {
+    if (!armed) { armed = true; e.target.textContent = t('wipeAsk'); return; }
+    await removeQ(q.id); await loadAll(); qEdit = null; view.oninput = view.onchange = null; toast(t('deleted')); render();
+  };
+}
+
+async function bill(q, kind) {
+  await saveQuote();
+  const c = qCalc(q);
+  const net = Math.round((kind === 'dep' ? c.net * (+q.deposit || 0) / 100 : c.net - c.billed) * 100) / 100;
+  if (net <= 0) return;
+  const label = kind === 'dep' ? 'acconto' : 'saldo';
+  await put({ id: uid(), type: 'in', date: today(), desc: `${q.title || 'Preventivo'} – ${label} (prev. ${q.num})`, site: q.site, net, vat: VATP[q.vat] ?? 0, cat: 'oth', wh: 0, photo: null, quoteId: q.id });
+  await loadAll(); toast(t('billCreated')); render();
+}
+
+// Document shown to the client: always in Italian
+function docHTML(q) {
+  const c = qCalc(q), b = S.biz;
+  const vatLine = {
+    rc: 'Operazione soggetta a inversione contabile (reverse charge), art. 17, c. 6, lett. a), DPR 633/72.',
+    forf: 'Operazione senza applicazione dell\'IVA effettuata ai sensi dell\'art. 1, commi 54-89, L. 190/2014 (regime forfettario).',
+    '10': 'IVA agevolata al 10% per interventi di recupero edilizio su immobili a prevalente destinazione abitativa.'
+  }[q.vat] || '';
+  const vatLabel = q.vat === 'rc' ? 'IVA (reverse charge)' : q.vat === 'forf' ? 'IVA' : `IVA ${VATP[q.vat]}%`;
+  return `<div class="doc">
+    <header class="dh"><div><div class="dn">${esc(b.name || 'Nome impresa')}</div>
+      <div>${esc(b.addr)}</div><div>${b.piva ? 'P.IVA ' + esc(b.piva) : ''}</div><div>${[b.tel, b.mail].filter(Boolean).map(esc).join(' · ')}</div></div>
+      <div class="dt"><div class="dk">PREVENTIVO</div><div>N. ${esc(q.num)}</div><div>del ${esc(fmtD(q.date))}</div></div></header>
+    <div class="dto"><div class="dl">Spett.le</div><b>${esc(q.client || '—')}</b><div>${esc(q.clientAddr)}</div></div>
+    <p><b>Oggetto:</b> ${esc(q.title || 'Lavori')}${q.site ? ' – ' + esc(q.site) : ''}</p>
+    <table class="dtab"><thead><tr><th>Descrizione</th><th>U.M.</th><th>Q.tà</th><th>Prezzo</th><th>Importo</th></tr></thead><tbody>
+      ${q.items.filter(i => i.desc || +i.price).map(i => `<tr><td>${esc(i.desc)}</td><td>${esc(i.unit)}</td><td>${(+i.qty || 0).toLocaleString('it-IT')}</td><td>${eur2(+i.price)}</td><td>${eur2((+i.qty || 0) * (+i.price || 0))}</td></tr>`).join('')}
+    </tbody></table>
+    <table class="dsum"><tr><td>Imponibile</td><td>${eur2(c.net)}</td></tr><tr><td>${vatLabel}</td><td>${eur2(c.vat)}</td></tr><tr class="g"><td>Totale</td><td>${eur2(c.tot)}</td></tr></table>
+    ${vatLine ? `<p class="small">${vatLine}</p>` : ''}
+    ${q.vat === 'forf' && c.net > 77.47 ? '<p class="small">Imposta di bollo da 2,00 € assolta sull\'originale della fattura.</p>' : ''}
+    <h4>Condizioni</h4>
+    <ul><li>Validità dell'offerta: ${esc(q.validity || 30)} giorni dalla data del preventivo.</li>
+      <li>Pagamento: ${+q.deposit ? `acconto del ${esc(q.deposit)}% all'accettazione (${eur2(c.tot * q.deposit / 100)}), saldo a fine lavori` : 'a fine lavori'}.</li>
+      <li>Eventuali lavori non compresi saranno concordati e quotati a parte.</li></ul>
+    ${q.notes ? `<h4>Note</h4><p>${esc(q.notes).replace(/\n/g, '<br>')}</p>` : ''}
+    <div class="sig"><div>Data e firma per accettazione<span></span></div><div>${esc(b.name || '')}<span></span></div></div>
+  </div>`;
+}
+function docText(q) {
+  const c = qCalc(q);
+  return [`PREVENTIVO N. ${q.num} del ${fmtD(q.date)}`, S.biz.name, '', `Spett.le ${q.client}`, `Oggetto: ${q.title}${q.site ? ' – ' + q.site : ''}`, '',
+    ...q.items.filter(i => i.desc || +i.price).map(i => `• ${i.desc}: ${(+i.qty || 0).toLocaleString('it-IT')} ${i.unit} × ${eur2(+i.price)} = ${eur2((+i.qty || 0) * (+i.price || 0))}`),
+    '', `Imponibile: ${eur2(c.net)}`, `IVA: ${eur2(c.vat)}`, `TOTALE: ${eur2(c.tot)}`, '',
+    `Validità: ${q.validity || 30} giorni.${+q.deposit ? ` Acconto ${q.deposit}% all'accettazione, saldo a fine lavori.` : ''}`].join('\n');
+}
+function showDoc(q) {
+  const box = $('#print');
+  box.innerHTML = `<div class="ptools"><button class="btn" id="p-close">${t('close')}</button><button class="btn" id="p-share">${t('share')}</button><button class="btn pri" id="p-print">${t('print')}</button></div>${docHTML(q)}`;
+  box.hidden = false; document.body.classList.add('pv'); window.scrollTo(0, 0);
+  $('#p-close').onclick = () => { box.hidden = true; box.innerHTML = ''; document.body.classList.remove('pv'); render(); };
+  $('#p-print').onclick = () => { try { window.print(); } catch (e) {} };
+  $('#p-share').onclick = async () => {
+    const text = docText(q);
+    try { if (navigator.share) { await navigator.share({ title: `Preventivo ${q.num}`, text }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(text); toast(t('copied')); } catch (e) {}
+  };
+}
+
+async function seedQuotes() {
+  const y = thisYear;
+  const base = { clientAddr: '', validity: 30, deposit: 30, notes: '' };
+  const qs = [
+    { ...base, id: uid(), num: `${y}-001`, date: `${y}-08-28`, status: 'ok', client: 'Famiglia Rossi', clientAddr: 'Via Verdi 3, Milano', ctype: 'priv', site: 'Via Verdi 3', title: 'Rifacimento cucina e impianti', vat: '10', matCost: 7500,
+      items: [{ desc: 'Demolizione e smaltimento cucina esistente', qty: 1, unit: 'a corpo', price: 1800, kind: 'lab' },
+        { desc: 'Impianto elettrico cucina', qty: 1, unit: 'a corpo', price: 2600, kind: 'lab' },
+        { desc: 'Posa piastrelle', qty: 28, unit: 'm²', price: 45, kind: 'lab' },
+        { desc: 'Mobili cucina e piano in quarzo', qty: 1, unit: 'a corpo', price: 9500, kind: 'mat' },
+        { desc: 'Tinteggiatura pareti', qty: 60, unit: 'm²', price: 12, kind: 'lab' },
+        { desc: 'Opere murarie e assistenza impianti', qty: 1, unit: 'a corpo', price: 5520, kind: 'lab' }] },
+    { ...base, id: uid(), num: `${y}-002`, date: today(), status: 'draft', client: 'Sig.ra Bianchi', clientAddr: 'Via Garibaldi 21, Milano', ctype: 'priv', site: 'Via Garibaldi 21', title: 'Ristrutturazione bagno', vat: '10', matCost: 3200,
+      items: [{ desc: 'Demolizione rivestimenti e sanitari', qty: 1, unit: 'a corpo', price: 900, kind: 'lab' },
+        { desc: 'Posa piastrelle', qty: 32, unit: 'm²', price: 45, kind: 'lab' },
+        { desc: 'Piastrelle gres 60x60', qty: 34, unit: 'm²', price: 38, kind: 'mat' },
+        { desc: 'Sanitari sospesi e piatto doccia', qty: 1, unit: 'a corpo', price: 1650, kind: 'mat' },
+        { desc: 'Rifacimento impianto idraulico bagno', qty: 1, unit: 'a corpo', price: 2100, kind: 'lab' }] }
+  ];
+  for (const q of qs) await putQ(q);
+  await loadAll();
+  for (const m of movs) if (m.type === 'in' && m.site === 'Via Verdi 3' && !m.quoteId) { m.quoteId = qs[0].id; await put(m); }
+  try { localStorage.setItem('cc-q-seeded', '1'); } catch (e) {}
+}
+
 // ---------- Sample data (marked as such in the app) ----------
 async function seed() {
   const y = thisYear, d = (mo, da) => `${y}-${String(mo).padStart(2, '0')}-${String(da).padStart(2, '0')}`;
@@ -378,22 +677,25 @@ async function seed() {
   ].filter(r => r[1] <= today());
   for (const [type, date, desc, site, net, vat, cat, wh] of rows)
     await put({ id: uid(), type, date, desc, site, net, vat, cat: cat || 'oth', wh: wh || 0, photo: null });
+  await seedQuotes();
   S.sample = true; saveS(); await loadAll();
 }
 
 // ---------- Boot ----------
-document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { cur = b.dataset.v; render(); window.scrollTo(0, 0); });
-$('#fab').onclick = () => openSheet();
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = async () => { if (qEdit) await saveQuote(); qEdit = null; cur = b.dataset.v; render(); window.scrollTo(0, 0); });
+$('#fab').onclick = () => cur === 'quo' ? openQuote() : openSheet();
 $('#year').onchange = e => { year = +e.target.value; simOverride = null; render(); };
 view.addEventListener('click', e => {
-  const f = e.target.closest('[data-f]'); if (f) { filter = f.dataset.f; render(); return; }
-  const it = e.target.closest('.item'); if (it) openSheet(movs.find(m => m.id === it.dataset.id));
+  const f = e.target.closest('button[data-f]'); if (f) { filter = f.dataset.f; render(); return; }
+  const it = e.target.closest('.item[data-id]'); if (it) openSheet(movs.find(m => m.id === it.dataset.id));
+  const qi = e.target.closest('.item[data-q]'); if (qi) openQuote(quotes.find(q => q.id === qi.dataset.q));
 });
 (async () => {
   try { db = await openDB(); } catch (e) { db = null; }
   await loadAll();
   let first = false; try { first = !localStorage.getItem('cc-started'); localStorage.setItem('cc-started', '1'); } catch (e) {}
   if (first && !movs.length) await seed();
+  else { let qs = true; try { qs = !!localStorage.getItem('cc-q-seeded'); } catch (e) {} if (S.sample && !qs && !quotes.length) { await seedQuotes(); await loadAll(); } }
   render();
 })();
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
