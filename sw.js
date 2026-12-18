@@ -1,4 +1,4 @@
-const CACHE = 'conti-cantiere-v2';
+const CACHE = 'conti-cantiere-v3';
 const FILES = ['./', './index.html', './style.css', './app.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 

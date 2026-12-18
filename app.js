@@ -36,7 +36,7 @@ const T = {
     type: 'Tipo', tIn: 'Entrata', tOut: 'Spesa',
     date: 'Data', desc: 'Descrizione', site: 'Cantiere', net: 'Importo senza IVA (€)', vat: 'IVA',
     vatRc: 'Reverse charge / esente', cat: 'Categoria', wh: 'Ritenuta bonifico (bonus edilizi)',
-    whNone: 'Nessuna', photo: 'Foto scontrino o fattura', save: 'Salva', del: 'Elimina', cancel: 'Annulla',
+    whNone: 'Nessuna', photo: 'Foto scontrino o fattura', takePhoto: 'Scatta o scegli foto', changePhoto: 'Cambia foto', save: 'Salva', del: 'Elimina', cancel: 'Annulla',
     cats: { mat: 'Materiali', tool: 'Attrezzi', van: 'Furgone', car: 'Auto (20%)', tel: 'Telefono (80%)', sub: 'Subappalti', oth: 'Altro' },
     simTitle: 'Forfettario o ordinario?', simNote: 'Valori presi dai movimenti dell\'anno. Puoi cambiarli per fare prove.',
     rev: 'Fatturato senza IVA (€)', costs: 'Spese senza IVA (€)', costsVat: 'IVA pagata sulle spese (€)',
@@ -64,7 +64,7 @@ const T = {
     type: 'Tipo', tIn: 'Ingreso', tOut: 'Gasto',
     date: 'Fecha', desc: 'Descripción', site: 'Obra', net: 'Importe sin IVA (€)', vat: 'IVA',
     vatRc: 'Reverse charge / exento', cat: 'Categoría', wh: 'Retención del banco (bonos de obra)',
-    whNone: 'Ninguna', photo: 'Foto del ticket o factura', save: 'Guardar', del: 'Eliminar', cancel: 'Cancelar',
+    whNone: 'Ninguna', photo: 'Foto del ticket o factura', takePhoto: 'Tomar o elegir foto', changePhoto: 'Cambiar foto', save: 'Guardar', del: 'Eliminar', cancel: 'Cancelar',
     cats: { mat: 'Materiales', tool: 'Herramientas', van: 'Furgoneta', car: 'Auto (20%)', tel: 'Teléfono (80%)', sub: 'Subcontratos', oth: 'Otros' },
     simTitle: '¿Forfettario u ordinario?', simNote: 'Valores tomados de los movimientos del año. Puedes cambiarlos para hacer pruebas.',
     rev: 'Facturado sin IVA (€)', costs: 'Gastos sin IVA (€)', costsVat: 'IVA pagado en gastos (€)',
@@ -311,8 +311,9 @@ function openSheet(m) {
   dlg.innerHTML = `<form class="sheet" method="dialog">
     <h3>${isNew ? t('newMov') : t('editMov')}</h3>
     <div class="seg" style="margin-top:10px"><button type="button" data-ty="out">${t('tOut')}</button><button type="button" data-ty="in">${t('tIn')}</button></div>
-    <label for="f-photo">${t('photo')}</label>
-    <input id="f-photo" type="file" accept="image/*" capture="environment">
+    <div class="lblt">${t('photo')}</div>
+    <label for="f-photo" class="btn photo-btn"><svg width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h4l2-3h6l2 3h4v12H2z"/><circle cx="11" cy="11" r="4"/></svg><span id="f-photo-t">${t('takePhoto')}</span></label>
+    <input id="f-photo" type="file" accept="image/*" class="vh">
     <img id="f-prev" class="photo" alt="" hidden>
     <label for="f-desc">${t('desc')}</label><input id="f-desc" required value="${esc(m.desc)}">
     <div class="two">
@@ -339,10 +340,10 @@ function openSheet(m) {
   setType(m.type);
   $('#f-vat').value = m.vat; $('#f-cat').value = m.cat || 'mat'; $('#f-wh').value = m.wh || 0;
   const prev = $('#f-prev');
-  if (m.photo) { prev.src = URL.createObjectURL(m.photo); prev.hidden = false; }
+  if (m.photo) { prev.src = URL.createObjectURL(m.photo); prev.hidden = false; $('#f-photo-t').textContent = t('changePhoto'); }
   $('#f-photo').onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
-    m.photo = await shrink(f); prev.src = URL.createObjectURL(m.photo); prev.hidden = false;
+    m.photo = await shrink(f); prev.src = URL.createObjectURL(m.photo); prev.hidden = false; $('#f-photo-t').textContent = t('changePhoto');
   };
   $('#f-cancel').onclick = () => dlg.close();
   if (!isNew) $('#f-del').onclick = async () => { await remove(m.id); await loadAll(); dlg.close(); toast(t('deleted')); render(); };

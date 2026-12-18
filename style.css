@@ -91,6 +91,13 @@ tr.tot td:first-child{padding-left:8px}tr.tot td:last-child{padding-right:8px}
 label{display:block;font-size:15px;font-weight:600;margin:14px 0 4px}
 input,select,textarea{width:100%;min-height:48px;font-size:17px;border:2px solid var(--rule);padding:10px 12px;background:var(--bg)}
 input[type=file]{border-style:dashed;background:var(--field)}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.lblt{font-size:15px;font-weight:600;margin:14px 0 4px}
+.photo-btn{width:100%;gap:10px;border-style:dashed;background:var(--field)}
+.photo-btn:has(+ input:focus-visible){outline:3px solid var(--y)}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;text-align:left;line-height:24px}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+input[type=date]::-webkit-datetime-edit{padding:0}
 input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--y);outline-offset:0}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .check{display:flex;gap:10px;align-items:center;font-weight:500}
@@ -123,3 +130,4 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .plate figcaption{position:absolute;left:0;bottom:0;background:var(--bg);color:var(--ink);font-size:13px;padding:3px 8px 2px 16px;border-top:2px solid var(--rule);border-right:2px solid var(--rule)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .plate img{filter:grayscale(1) invert(.9) contrast(1.1)}}
 :root[data-theme=dark] .plate img{filter:grayscale(1) invert(.9) contrast(1.1)}
+.photo[hidden]{display:none}
